@@ -1,0 +1,131 @@
+/***************************************************************************
+ *                                                                         *
+ *  (c) 2009-2024 Broadcom. All Rights Reserved. Broadcom Confidential.    *
+ *  The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.   *
+ *                                                                         *
+ ***************************************************************************
+ *
+ *           Name:  haliTraceDebug.h
+ *          Title:  Firmware HALI Debug macros and defintions
+ *     Programmer:  Brett Henning
+ *  Creation Date:  May 8, 2009
+ *
+ *  Version History
+ *  ---------------
+ *
+ *  Date        Who   Description
+ *-----------------------------------------------------------------------------
+ *  08/30/24    MS    DCSG01786816: Added SysDMA trace macros
+ *  08/05/24    VM    DCSG01767110: Debug improvements in hali VDM transmit
+ *  05/23/19    VP    PEXSW-1188: Port new trace masks from Expander
+ *                    as part of the non-responsive slave fix (SCGCQ01816436)
+ *  05/21/19    VP    PEXSW-1170: Add a new trace mask for GPIO
+ *  02/06/18    BP    SCGCQ00997156: Removed unused masks.
+ *  08/29/16    BP    SCGCQ01170352: Updated Doxygen for Atlas.
+ *  05/19/15    MJK   SCGCQ00855703: Add PCIe trace mask
+ *  08/13/14    SVN   SCGCQ00738755: Copyright header updated.
+ *  08/05/14    GF    SCGCQ00531153: Added mask for UART traces.
+ *  10/10/13    DJG   Added mask for DFE Tuning traces.
+ *  03/15/13    JM    Added mask for EDFB, Phy, IstwiPkt PowerMgmt,
+ *                    and SMPT traces. (SCGCQ00392151)
+ *  10/15/12    DJG   Added mask for ethernet traces.
+ *  07/14/10    DC    Added mask for broadcast traces. (SCGCQ00293845)
+ *  03/20/12    KP    Added mask for SSP target traces.
+ *  07/23/11    DJG   Added mask for workaround traces.
+ *  07/15/10    VCP   Add CFG Trace Mask, SCGCQ00117539
+ *  07/14/10    DC    Added mask for assertion failure traces. (SCGCQ00136670)
+ *  05/08/09    BJH   Initial Expander version
+ *
+ * Description
+ * ------------
+ * This include file contains HALI debug macros and defs
+ *
+ *-------------------------------------------------------------------------
+ */
+
+#ifndef HALI_TRACE_DEBUG_H_INCL
+#define HALI_TRACE_DEBUG_H_INCL
+
+/*
+ * HALI_PRINT Constants
+ * WARNING: this section is auto-generated.  Changes here will be overwritten
+ */
+
+/* AUTOGEN_INDICES_START - Note: this token is needed for the build process*/
+
+/* AUTOGEN_INDICES_END   - Note: this token is needed for the build process*/
+/* WARNING: the above defines are auto-generated from haliTraceDebugStrings.h */
+
+/******************************************************************************
+*
+*      H A L I   D E B U G   P R I N T   M A C R O S
+*
+*******************************************************************************/
+
+/****************************************************************************/
+/* Debug Print bit mask levels that make up HALI_TRACE_MASK                 */
+/****************************************************************************/
+#define HALI_TRACE_OFF                              (0x00000000L)
+
+#define HALI_TRACE_MASK_GENERAL                     (0x00000001L)
+#define HALI_TRACE_MASK_HEALTH_WATCHDOG             (0x00000002L)
+#define HALI_TRACE_MASK_HEALTH                      (0x00000004L)
+#define HALI_TRACE_MASK_CFG_PAGE                    (0x00000008L)
+#define HALI_TRACE_MASK_CFG_PAGE2                   (0x00000010L)
+#define HALI_TRACE_MASK_ASSERT_CHECKS               (0x00000020L)
+#define HALI_TRACE_MASK_WORKAROUNDS                 (0x00000040L)
+#define HALI_TRACE_MASK_PCIE_MSG                    (0x00000080L)
+
+#define HALI_TRACE_MASK_ETHER                       (0x00000200L)
+
+#define HALI_TRACE_MASK_ISTWI_PKT                   (0x00000800L)
+
+#define HALI_TRACE_MASK_UART                        (0x00010000L)
+#define HALI_TRACE_MASK_PCIE                        (0x00020000L)
+#define HALI_TRACE_MASK_GPIO                        (0x00040000L)
+#define HALI_TRACE_MASK_ISTWI_SLAVE                 (0x00080000L)
+#define HALI_TRACE_MASK_ISTWI_MASTER                (0x00100000L)
+#define HALI_TRACE_MASK_FLASH                       (0x00200000L)
+
+#define HALI_TRACE_MASK_SYSDMA_GENERAL              (0x01000000L)
+/* It is intentional to not enable SysDMA debug trace when overall debug severity is enabled.
+ * SysDMA is critical module which can affect functionality and performance.
+ * So it was thought to have seperate tracemask for enabling SysDMA debugging trace.
+ * There is two level of SysDMA debug trace enablement.
+ * 1) One for enabling basic debug trace which can be enabled,
+ *    when there is performance (or funtionality) critical debugging.
+ * 2) And verbose tracemask where failure related debugging is required.
+ *    Ex: hardware returned errors due to wrong input parameters etc
+ */
+#define HALI_TRACE_MASK_SYSDMA_DBG_BASIC            (0x02000000L)
+#define HALI_TRACE_MASK_SYSDMA_DBG_VERBOSE          (0x04000000L)
+
+#define HALI_TRACE_ALL                              (0xFFFFFFFFL)
+
+#if (HALI_TRACE_MASK)
+    #define HALI_TRACE0_MACRO( Severity, Index, Mask) if (HALI_TRACE_MASK & Mask) \
+        haliTracePrint0(Severity, Mask, HALI_PRINT_SUBSYS_HALI, Index)
+    #define HALI_TRACE1_MACRO( Severity, Index, Mask, Arg1 ) if (HALI_TRACE_MASK & Mask) \
+        haliTracePrint1(Severity, Mask, HALI_PRINT_SUBSYS_HALI, Index, (U32)Arg1)
+    #define HALI_TRACE2_MACRO( Severity, Index, Mask, Arg1, Arg2 ) if (HALI_TRACE_MASK & Mask) \
+        haliTracePrint2(Severity, Mask, HALI_PRINT_SUBSYS_HALI, Index, (U32)Arg1, (U32)Arg2)
+    #define HALI_TRACE3_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3 ) if (HALI_TRACE_MASK & Mask) \
+        haliTracePrint3(Severity, Mask, HALI_PRINT_SUBSYS_HALI, Index, (U32)Arg1, (U32)Arg2, (U32)Arg3)
+    #define HALI_TRACE4_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3, Arg4 ) if (HALI_TRACE_MASK & Mask) \
+        haliTracePrint4(Severity, Mask, HALI_PRINT_SUBSYS_HALI, Index, (U32)Arg1, (U32)Arg2, (U32)Arg3, (U32)Arg4)
+    #define HALI_TRACE_TIMESTAMP_MACRO( Severity, Mask) if (HALI_TRACE_MASK & Mask) \
+        haliTraceTimeStamp(Severity, Mask, HALI_PRINT_SUBSYS_HALI, HALI_TRACE_STR_TIMESTAMP)
+#else
+    #define HALI_TRACE0_MACRO( Severity, Index, Mask)
+    #define HALI_TRACE1_MACRO( Severity, Index, Mask, Arg1)
+    #define HALI_TRACE2_MACRO( Severity, Index, Mask, Arg1, Arg2 )
+    #define HALI_TRACE3_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3 )
+    #define HALI_TRACE4_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3, Arg4 )
+    #define HALI_TRACE_TIMESTAMP_MACRO( Severity, Mask)
+#endif
+
+extern const char * const gHaliTraceStrings[];
+
+
+#endif /* end of file */
+

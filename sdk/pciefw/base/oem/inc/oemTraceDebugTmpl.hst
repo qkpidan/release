@@ -1,0 +1,82 @@
+/***************************************************************************
+ *                                                                         *
+ *  (c) 2009-2014 Broadcom. All Rights Reserved. Broadcom Confidential.    *
+ *  The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.   *
+ *                                                                         *
+ ***************************************************************************
+ *
+ *           Name:  oemTraceDebug.h
+ *          Title:  SAS Expander Firmware OEM Debug macros and defintions
+ *     Programmer:  Brett Henning
+ *  Creation Date:  May 18, 2009
+ *
+ *  Version History
+ *  ---------------
+ *
+ *  Date        Who   Description
+ *-----------------------------------------------------------------------------
+ *  08/11/14    AVT   SCGCQ00738758: Copyright header updated.
+ *  05/18/09    BJH   Initial Expander version
+ *
+ * Description
+ * ------------
+ * This include file contains OEM debug macros and defs
+ *
+ *-------------------------------------------------------------------------
+ */
+
+#ifndef OEM_TRACE_DEBUG_H_INCL
+#define OEM_TRACE_DEBUG_H_INCL
+
+/*
+ * OEM_PRINT Constants
+ * WARNING: this section is auto-generated.  Changes here will be overwritten
+ */
+
+/* AUTOGEN_INDICES_START - Note: this token is needed for the build process*/
+
+/* AUTOGEN_INDICES_END   - Note: this token is needed for the build process*/
+/* WARNING: the above defines are auto-generated from oemDebugStrings.h */
+
+/******************************************************************************
+*
+*      O E M   D E B U G   P R I N T   M A C R O S
+*
+*******************************************************************************/
+
+/****************************************************************************/
+/* Debug Print bit mask levels that make up OEM_TRACE_MASK                  */
+/****************************************************************************/
+#define OEM_TRACE_OFF                               (0x00000000L)
+
+#define OEM_TRACE_MASK_GENERAL                      (0x00000001L)
+
+#define OEM_TRACE_ALL                               (0xFFFFFFFFL)
+
+#if (OEM_TRACE_MASK)
+    #define OEM_TRACE0_MACRO( Severity, Index, Mask) if (OEM_TRACE_MASK & Mask) \
+        haliTracePrint0(Severity, Mask, HALI_PRINT_SUBSYS_OEM, Index)
+    #define OEM_TRACE1_MACRO( Severity, Index, Mask, Arg1 ) if (OEM_TRACE_MASK & Mask) \
+        haliTracePrint1(Severity, Mask, HALI_PRINT_SUBSYS_OEM, Index, (U32)Arg1)
+    #define OEM_TRACE2_MACRO( Severity, Index, Mask, Arg1, Arg2 ) if (OEM_TRACE_MASK & Mask) \
+        haliTracePrint2(Severity, Mask, HALI_PRINT_SUBSYS_OEM, Index, (U32)Arg1, (U32)Arg2)
+    #define OEM_TRACE3_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3 ) if (OEM_TRACE_MASK & Mask) \
+        haliTracePrint3(Severity, Mask, HALI_PRINT_SUBSYS_OEM, Index, (U32)Arg1, (U32)Arg2, (U32)Arg3)
+    #define OEM_TRACE4_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3, Arg4 ) if (OEM_TRACE_MASK & Mask) \
+        haliTracePrint4(Severity, Mask, HALI_PRINT_SUBSYS_OEM, Index, (U32)Arg1, (U32)Arg2, (U32)Arg3, (U32)Arg4)
+    #define OEM_TRACE_TIMESTAMP_MACRO( Severity, Mask) if (OEM_TRACE_MASK & Mask) \
+        haliTraceTimeStamp(Severity, Mask, HALI_PRINT_SUBSYS_OEM, OEM_TRACE_STR_TIMESTAMP)
+#else
+    #define OEM_TRACE0_MACRO( Severity, Index, Mask)
+    #define OEM_TRACE1_MACRO( Severity, Index, Mask, Arg1)
+    #define OEM_TRACE2_MACRO( Severity, Index, Mask, Arg1, Arg2 )
+    #define OEM_TRACE3_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3 )
+    #define OEM_TRACE4_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3, Arg4 )
+    #define OEM_TRACE_TIMESTAMP_MACRO( Severity, Mask)
+#endif
+
+extern const char * const gOemTraceStrings[];
+
+
+#endif /* end of file */
+

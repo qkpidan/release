@@ -1,0 +1,944 @@
+##########################################################################
+#                                                                         #
+#  (c) 2012-2019 Broadcom. All Rights Reserved. Broadcom Confidential.    #
+#  The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.   #
+#                                                                         #
+###########################################################################
+#
+#           Name:  genDebugCustomFile.bod
+#          Title:  Customization file describing file type of Perl input
+#     Programmer:  Pravin Kumthekar
+#  Creation Date:  May 08, 2012
+#
+#
+#  Version History
+#  ---------------
+#
+#  Date      Who   Description
+#  --------  ---   -------------------------------------------------------
+#  11/25/19  KF    PEXSW-1525: Correct Product name.
+#  08/06/14  SVN   SCGCQ00738752: Copyright header updated.
+#  08/08/12  PK    Updated the arguments of PerlToVersionFile as SDK build
+#                  is removed from Multi GUI. Need to support the oemFamilyId
+#                  and fwFamilyId feature from Make file.
+#  05/16/12  PK    Implemented new commands for PerlToVersionFile,
+#                  PerlToFwImageFile, PerlToLinkerOptionFile and AxfTobin
+#  05/08/12  PK    Initial version.
+#
+
+# Description
+# ------------
+#
+#   1. This is a customization file describing different types of input which
+#      will be processed using the command defined to accomplish a specific
+#      task.
+#      Example: "PerlToTraceDebugFile" is a customization file describing a
+#      type of Perl input which will be processed using the "perl" command to
+#      convert it into header and C source file which can then be used in our
+#      project.
+#   2. This file is generated with the help of examples provided in GHS manual
+#      for writing Customization Files.
+#   3. Using this file we are defining a new file type in GHS Multi project
+#      environment such as PerlToTraceDebugFile. Using this .bod file can
+#      execute any Perl file or gmemfile(internal utility of GHS).
+#      We need to just take care of Arguments defined in command options.
+
+# ghsTraceDebug.pl runs Perl command to invoke genDebug.pl
+# for creating trace files such as fwTraceDebug.c and fwTraceDebug.h
+CommandOptions {
+    GhsTraceDebugFileOpts {
+        # Example:
+        # perl .\ghsTraceDebug.pl \
+        # traceName=fw /* Arg1 = Trace name */
+        # debugStringHeader= ../../gen3base/core/inc/fwTraceDebugStrings.h
+        #                   /* Arg2 - debug string header file(Input) */
+        # debugTemplHeader=../../gen3base/core/inc/fwTraceDebugTmpl.hst
+        #                  /* Arg3 - Debug header template file (Input)*/
+        # debugTemplSource=../../gen3base/core/src/fwTraceDebugTmpl.cst
+        #                  /* Arg4 - Debug source template file(Input)*/
+        # traceDebugSource=fwTraceDebug.c /* Arg5 - Output trace Debug source
+        #                  file */
+        # traceDebugHeader=fwTraceDebug.h /* Arg6 - Output trace Debug
+        #                  header file */
+        # outPath=../../platform/g3eval/out /* Arg8 - Output folder path */
+
+        Arg1Opt {
+                    # Name of the argument passed - Trace name
+                    name="traceName"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Trace name"
+                    # Category in the options dialog.
+                    guiCategory="PerlToTraceDebugFile"
+        }
+        Arg2Opt {
+
+                    # Name of the argument passed - Debug string header
+                    name="debugStringHeader"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Debug string header"
+                    # Category in the options dialog.
+                    guiCategory="PerlToTraceDebugFile"
+
+        }
+        Arg3Opt {
+
+                    # Name of the argument passed - Debug template header file
+                    name="debugTemplHeader"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Debug template header"
+                    # Category in the options dialog.
+                    guiCategory="PerlToTraceDebugFile"
+
+        }
+        Arg4Opt {
+
+                    # Name of the argument passed - Debug template source file
+                    name="debugTemplSource"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Debug template source"
+                    # Category in the options dialog.
+                    guiCategory="PerlToTraceDebugFile"
+
+        }
+        Arg5Opt {
+
+                    # Name of the argument passed - Trace debug source file
+                    name="traceDebugSource"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Trace debug source"
+                    # Category in the options dialog.
+                    guiCategory="PerlToTraceDebugFile"
+
+        }
+        Arg6Opt {
+
+                    # Name of the argument passed - Trace debug header file
+                    name="traceDebugHeader"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Trace debug header"
+                    # Category in the options dialog.
+                    guiCategory="PerlToTraceDebugFile"
+
+        }
+        Arg7Opt {
+
+                    # Name of the argument passed - Output folder path
+                    name="outPath"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Output path"
+                    # Category in the options dialog.
+                    guiCategory="PerlToTraceDebugFile"
+
+        }
+    }
+
+    # ghsPlatformVersionFile.pl runs Perl command to invoke genfwver.pl
+    # for creating version.s using version.txt
+    GhsVersionFileOpts {
+        # Example:
+        # perl .\ghsPlatformVersionFile.pl
+        # verFileName=../platform/version.txt /* Arg1 = Version File Name
+        # dbverFileName=dbversion.txt /* Arg2 = Db Version File Name */
+        # outputVersionFile=../../platform/g3eval/out/outDbg/version.s
+        #                  /* Arg3 = Output Version File */
+        # devNumberKey=/d  /* Arg4 = Dev Number Key */
+        # devNumberVal=0   /* Arg5 = Dev Number Value */
+        # platformNameKey=/n /* Arg7 = Platform Name key */
+        # "platformNameVal=Broadcom - B0 Atlas Evaluation" /* Arg8 = Platform Name
+        #                  value */
+        # majorVersionKey=/m /* Arg9 = Major Version Key */
+        # majorVersionVal=0 /* Arg10 = Major Version Value */
+        # outPath=../../platform/g3eval/out /* Arg11 = Output path */
+        Arg1Opt {
+                    # Name of the argument passed - Version file name
+                    name="verFileName"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Version File Name"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+        }
+        Arg2Opt {
+
+                    # Name of the argument passed - Debug version file name
+                    name="dbverFileName"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Db Version File Name"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg3Opt {
+
+                    # Name of the argument passed - Output version file
+                    name="outputVersionFile"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Output Version File"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg4Opt {
+
+                    # Name of the argument passed - Dev number key
+                    name="devNumberKey"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Dev Number Key"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg5Opt {
+
+                    # Name of the argument passed - Dev number value
+                    name="devNumberVal"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Dev Number Value"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg6Opt {
+
+                    # Name of the argument passed - Release
+                    name="release"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="release"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg7Opt {
+
+                    # Name of the argument passed - Platform name key
+                    name="platformNameKey"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Platform Name Key"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg8Opt {
+
+                    # Name of the argument passed - Platform name value
+                    name="platformNameVal"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Platform Name Value"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg9Opt {
+
+                    # Name of the argument passed - Major version key
+                    name="majorVersionKey"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Major Version Key"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg10Opt {
+
+                    # Name of the argument passed - Major version value
+                    name="majorVersionVal"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Major Version Value"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg11Opt {
+
+                    # Name of the argument passed - Output path
+                    name="outPath"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Output path"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg12Opt {
+
+                    # Name of the argument passed - Generate header
+                    name="oemFamilyId"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="OEM family ID"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+        Arg13Opt {
+
+                    # Name of the argument passed - Firmware family ID
+                    name="fwFamilyId"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="FW family ID"
+                    # Category in the options dialog.
+                    guiCategory="PerlToVersionFile"
+
+        }
+    }
+
+    # This command is used to run ghsFwFile.pl which invokes romimage.pl
+    # for creating sas3xfw.fw using sas3xfw.bin and loader.bin
+    GhsFwImageFileOpts {
+        # Example:
+        # perl .\ghsFwFile.pl  \
+        # inputFile1=../../platform/g3eval/out/outDbg/sas3xfw.bin
+        #                   /* Arg1 = Input file number 1 */
+        # inputFile2=../../platform/g3eval/out/outDbg/loader.bin \
+        #                   /* Arg2 = Input file number 2 */
+        # outputFile=../../platform/g3eval/out/outDbg/sas3xfw.fw \
+        #                   /* Arg3 = Output file */
+        Arg1Opt {
+                    # Name of the argument passed - First input file
+                    name="inputFile1"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="First Input file"
+                    # Category in the options dialog.
+                    guiCategory="GhsFwImageFileOpts"
+        }
+        Arg2Opt {
+                    # Name of the argument passed - Second input file
+                    name="inputFile2"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Second Input file"
+                    # Category in the options dialog.
+                    guiCategory="GhsFwImageFileOpts"
+        }
+        Arg3Opt {
+
+                    # Name of the argument passed - output File
+                    name="outputFile"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Output file"
+                    # Category in the options dialog.
+                    guiCategory="GhsFwImageFileOpts"
+
+        }
+
+    }
+
+    # This command is used to run ghsLinkerOptionFile.pl which creates .txt
+    # file containing linker option as "-CFLASH_BASE_CODE_OFFSET= filesize"
+    GhsLinkerOptionFileOpts {
+        # Example:
+        # perl .\ghsLinkerOptionFile.pl
+        # inputFile1=../../platform/g3eval/out/outDbg/sas3xfw.bin
+        #                   /* Arg1 = First input file */
+        # outputTextFile=../../platform/g3eval/out/outDbg/linkerComdFile.txt
+        #                   /* Arg2 = Output file */
+        # outPath=../../platform/g3eval/out
+        #                   /* Arg3 = Output path */
+        Arg1Opt {
+                    # Name of the argument passed - First input file
+                    name="inputFile"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="First Input file"
+                    # Category in the options dialog.
+                    guiCategory="GhsLinkerOptionFileOpts"
+        }
+        Arg2Opt {
+                    # Name of the argument passed - Output .txt File
+                    name="outputFile"
+                    # Connector between the option we are using "="
+                    delimiter="Equal"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Output file"
+                    # Category in the options dialog.
+                    guiCategory="GhsLinkerOptionFileOpts"
+
+        }
+
+    }
+
+    # This command is used to invoke gmemfile utility of GHS.
+    # which converts .axf file to .bin
+    GmemFileOpts {
+        # Example:
+        # C:\ghs\comp_20121\gmemfile -end DUMMY_ALIGN
+        #                   /*Arg1 = First input file */
+        # ..\..\platform\g3eval\out\outDbg\loader.axf -o
+        #                    /* input axf file for which we set -end option */
+        # ..\..\platform\g3eval\out\outDbg/loader.bin
+        #                    /*Output .bin file after using gmemfile utility */
+
+        Arg1Opt {
+
+                    # Name of the argument passed - Alignment option
+                    name="-end"
+                    # Connector between the option we are using "="
+                    delimiter="Space"
+                    # merge -  The merge rule specifies how multiple instances
+                    # of the option, on different or the same levels of the
+                    # hierarchy, are handled
+                    # Replace - Replaces the previous value with the new one.
+                    merge="Replace"
+                    # optionType determines which merge rules are available
+                    # String - Accepts a single value and permits a merge
+                    # type "Replace".
+                    optionType="String"
+                    # Text to display in the options dialog.
+                    guiLabel="Alignment option"
+                    # Category in the options dialog.
+                    guiCategory="AxfTobin"
+        }
+
+    }
+
+}
+
+Commands {
+# Commands contains a list of custom commands and how to locate them.
+    {
+         # Name of this command
+         name="PerlToTraceDebugFile"
+         exec="perl"
+         # The supported option sets.GhsTraceDebugFileOpts defines different
+         #arguments passed from which appears on command line.
+         options={"SpecialOptions","GhsTraceDebugFileOpts"}
+    }
+    {
+         # Name of this command
+         name="PerlToVersionFile"
+         exec="perl"
+         # The supported option sets.GhsVersionFileOpts defines different
+         # arguments passed from which appears on command line.
+         options={"SpecialOptions","GhsVersionFileOpts"}
+    }
+    {
+         # Name of this command
+         name="PerlToFwImageFile"
+         exec="perl"
+         # The supported option sets.GhsFwImageFileOpts defines different
+         # arguments passed from which appears on command line.
+         options={"SpecialOptions","GhsFwImageFileOpts"}
+    }
+    {
+         # Name of this command
+         name="PerlToLinkerOptionFile"
+         exec="perl"
+         # The supported option sets.GhsFwFileSizeOpts defines different
+         # arguments passed from which appears on command line.
+         options={"SpecialOptions","GhsLinkerOptionFileOpts"}
+    }
+    {
+         # Name of this command
+         name="AxfTobin"
+         exec="${GHS_TOOLS_DIR}/gmemfile"
+         # The supported option sets.GhsVersionFileOpts defines different
+         # arguments passed from which appears on command line.
+         options={"SpecialOptions","GmemFileOpts"}
+    }
+
+}
+
+# FileTypes defines our custom types and how to fill in the command arguments
+FileTypes {
+
+    PerlToVersionFile {
+        # Created a new custom type called "PerlToVersionFile"
+        name="PerlToVersionFile"
+
+        # The input extensions are .pl.
+        extensions={"pl"}
+
+        # It outputs source files.
+        outputExtension=""
+
+        # It outputs source files
+        outputType="SourceFile"
+
+        # Perform grep operations on this input.
+        grepable=true
+
+        # Command name defined in above filetypes.
+        command="PerlToVersionFile"
+
+        # Example:
+        # perl .\ghsPlatformVersionFile.pl verFileName=version.txt \
+        # dbverFileName=dbversion.txt \
+        # outputVersionFile=../../platform/g3eval/out/outDbg/version.s \
+        # devNumberKey=/d devNumberVal=0 release=/r platformNameKey=/n \
+        # platformNameVal="Broadcom - B0 Atlas Evaluation" majorVersionKey=/m \
+        # majorVersionVal=0
+        # Here $COMMAND is perl, $INPUTFILE is ghsPlatformVersionFile.pl rest
+        # all are arguments. The arguments are taken from the
+        # GhsVersionFileOpts defined in CommandOptions above.
+        commandLine="$COMMAND $INPUTFILE $OPTIONS"
+
+        # Display string for processing when file is building on GUI
+        progress="Building"
+
+        # What to show in the right click menu.
+        action="&Build"
+
+        # Color to use when displaying files of this type in the Project
+        # Manager
+        color="#500050"
+
+        # Specifies whether processing this file should occur during the first
+        # pass of a multi-pass build. This property is set true for file types
+        # that generate source code that are built into your project.
+        promoteToFirstPass=true
+    }
+
+    PerlToFwImageFile {
+        # Created a new custom type called "PerlToFwImageFile"
+        name="PerlToFwImageFile"
+
+        # The input extensions are .pl.
+        extensions={"pl"}
+
+        # It outputs source files.
+        outputExtension=""
+
+        # It outputs source files
+        outputType="SourceFile"
+
+        # Perform grep operations on this input.
+        grepable=true
+
+        # Command name defined in above filetypes.
+        command="PerlToFwImageFile"
+
+        # Specifies the exact command line using variables
+        # Example:
+        # perl .\ghsFwFile.pl \
+        # InputFile1=../../platform/g3eval/out/outDbg/sas3xfw.bin \
+        # InputFile2=../../platform/g3eval/out/outDbg/loader.bin \
+        # OutputFile=../../platform/g3eval/out/outDbg/sas3xfw.fw \
+        # Here $COMMAND is perl, $INPUTFILE is ghsFwFile.pl rest all
+        # are arguments. The arguments are taken from the GhsFwImageFileOpts
+        # defined in CommandOptions above.
+        commandLine="$COMMAND $INPUTFILE $OPTIONS"
+
+        # Display string for processing when file is building on GUI
+        progress="Building"
+
+        # What to show in the right click menu.
+        action="&Build"
+
+        # Color to use when displaying files of this type in the Project
+        # Manager
+        color="#500050"
+
+        # Specifies whether processing this file should occur during the first
+        # pass of a multi-pass build. This property is set true for file types
+        # that generate source code that are built into your project.
+        promoteToFirstPass=false
+    }
+
+    PerlToLinkerOptionFile {
+        # Created a new custom type called "PerlToLinkerOptionFile"
+        name="PerlToLinkerOptionFile"
+
+        # The input extensions are .pl.
+        extensions={"pl"}
+
+        # It outputs source files.
+        outputExtension=""
+
+        # It outputs source files
+        outputType="SourceFile"
+
+        # Perform grep operations on this input.
+        grepable=true
+
+        # Command name defined in above filetypes.
+        command="PerlToLinkerOptionFile"
+
+        # Specifies the exact command line using variables
+        # Example:
+        # perl .\ghsLinkerOptionFile.pl
+        # inputFile1=../../platform/g3eval/out/outDbg/sas3xfw.bin \
+        # outputTextFile=../../platform/g3eval/out/outDbg/linkerComdFile.txt \
+        # Here $COMMAND is perl, $INPUTFILE is ghsLinkerOptionFile.pl rest all
+        # are arguments. The arguments are taken from the GhsFwFileSizeOpts
+        # defined in CommandOptions above.
+        commandLine="$COMMAND $INPUTFILE $OPTIONS"
+
+        # Display string for processing when file is building on GUI
+        progress="Building"
+
+        # What to show in the right click menu.
+        action="&Build"
+
+        # Color to use when displaying files of this type in the Project
+        # Manager
+        color="#500050"
+
+        # Specifies whether processing this file should occur during the first
+        # pass of a multi-pass build. This property is set true for file types
+        # that generate source code that are built into your project.
+        promoteToFirstPass=false
+    }
+
+    PerlToTraceDebugFile {
+        # Created a new custom type called "PerlToTraceDebugFile"
+        name="PerlToTraceDebugFile"
+
+        # The input extensions are .pl.
+        extensions={"pl"}
+
+        # It outputs source files.
+        outputExtension=""
+
+        # It outputs source files
+        outputType="SourceFile"
+
+        # Perform grep operations on this input.
+        grepable=true
+
+        # Command name defined in above filetypes.
+        command="PerlToTraceDebugFile"
+
+        # Specifies the exact command line using variables
+        # Example:
+        # perl .\ghsTraceDebug.pl traceName=fw \
+        # debugStringHeader=../../gen3base/core/inc/fwTraceDebugStrings.h \
+        # debugTemplHeader=../../gen3base/core/inc/fwTraceDebugTmpl.hst \
+        # debugTemplSource=../../gen3base/core/src/fwTraceDebugTmpl.cst \
+        # traceDebugSource=fwTraceDebug.c traceDebugHeader=fwTraceDebug.h \
+        # outPath=../../platform/g3eval/out
+        # Here $COMMAND is perl, $INPUTFILE is ghsTraceDebug.pl rest all
+        # are arguments. The arguments are taken from the GhsTraceDebugFileOpts
+        # defined in CommandOptions above.
+        commandLine="$COMMAND $INPUTFILE $OPTIONS"
+
+        # Display string for processing when file is building on GUI
+        progress="Building"
+
+        # What to show in the right click menu.
+        action="&Build"
+
+        # Color to use when displaying files of this type in the Project
+        # Manager
+        color="#500050"
+
+        # Specifies whether processing this file should occur during the first
+        # pass of a multi-pass build. This property is set true for file types
+        # that generate source code that are built into your project.
+        promoteToFirstPass=true
+    }
+
+    AxfTobin {
+        # Created a new custom type called "AxfTobin"
+        name="AxfTobin"
+
+        # The input extensions are .pl.
+        extensions={"axf"}
+
+        # It outputs source files.
+        outputExtension="bin"
+
+        # It outputs source files
+        outputType="SourceFile"
+
+        # Perform grep operations on this input.
+        grepable=true
+
+        # Command name defined in above filetypes.
+        command="AxfTobin"
+
+        # Specifies the exact command line using variables
+        # Example:
+        # C:\ghs\comp_20121\gmemfile -end DUMMY_ALIGN \
+        # ..\..\platform\g3eval\out\outDbg\loader.axf -o \
+        # ..\..\platform\g3eval\out\outDbg/loader.bin
+        # Here $COMMAND is gmemfile - Utility of GHS to convert .axf to .bin
+        # $INPUTFILE is .axf file and output file is .bin
+        # The arguments are taken from the GmemFileOpts
+        # defined in CommandOptions above.
+        commandLine="$COMMAND $OPTIONS $INPUTFILE -o $(INPUTDIR)/$(OUTPUTFILE)"
+
+        # Display string for processing when file is building on GUI
+        progress="Building"
+
+        # What to show in the right click menu.
+        action="&Build"
+
+        # Color to use when displaying files of this type in the Project
+        # Manager
+        color="#500050"
+
+        # Specifies whether processing this file should occur during the first
+        # pass of a multi-pass build. This property is set true for file types
+        # that generate source code that are built into your project.
+        promoteToFirstPass=false
+    }
+
+}

@@ -1,0 +1,82 @@
+/***************************************************************************
+ *                                                                         *
+ *  (c) 2009-2014 Broadcom. All Rights Reserved. Broadcom Confidential.    *
+ *  The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.   *
+ *                                                                         *
+ ***************************************************************************
+ *
+ *           Name:  fwTraceDebug.h
+ *          Title:  SAS Expander Firmware Debug macros and defintions
+ *     Programmer:  Brett Henning
+ *  Creation Date:  May 18, 2009
+ *
+ *  Version History
+ *  ---------------
+ *
+ *  Date        Who   Description
+ *-----------------------------------------------------------------------------
+ *  08/11/14    SVN   SCGCQ00738753: Copyright header updated.
+ *  05/18/09    BJH   Initial Expander version
+ *
+ * Description
+ * ------------
+ * This include file contains FW debug macros and defs
+ *
+ *-------------------------------------------------------------------------
+ */
+
+#ifndef FW_TRACE_DEBUG_H_INCL
+#define FW_TRACE_DEBUG_H_INCL
+
+/*
+ * FW_PRINT Constants
+ * WARNING: this section is auto-generated.  Changes here will be overwritten
+ */
+
+/* AUTOGEN_INDICES_START - Note: this token is needed for the build process*/
+
+/* AUTOGEN_INDICES_END   - Note: this token is needed for the build process*/
+/* WARNING: the above defines are auto-generated from fwTraceDebugStrings.h */
+
+/******************************************************************************
+*
+*      F W C O R E   D E B U G   P R I N T   M A C R O S
+*
+*******************************************************************************/
+
+/****************************************************************************/
+/* Debug Print bit mask levels that make up FW_TRACE_MASK                   */
+/****************************************************************************/
+#define FW_TRACE_OFF                                (0x00000000L)
+
+#define FW_TRACE_MASK_GENERAL                       (0x00000001L)
+
+#define FW_TRACE_ALL                                (0xFFFFFFFFL)
+
+#if (FW_TRACE_MASK)
+    #define FW_TRACE0_MACRO( Severity, Index, Mask) if (FW_TRACE_MASK & Mask) \
+        haliTracePrint0(Severity, Mask, HALI_PRINT_SUBSYS_FW_CORE, Index)
+    #define FW_TRACE1_MACRO( Severity, Index, Mask, Arg1 ) if (FW_TRACE_MASK & Mask) \
+        haliTracePrint1(Severity, Mask, HALI_PRINT_SUBSYS_FW_CORE, Index, (U32)Arg1)
+    #define FW_TRACE2_MACRO( Severity, Index, Mask, Arg1, Arg2 ) if (FW_TRACE_MASK & Mask) \
+        haliTracePrint2(Severity, Mask, HALI_PRINT_SUBSYS_FW_CORE, Index, (U32)Arg1, (U32)Arg2)
+    #define FW_TRACE3_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3 ) if (FW_TRACE_MASK & Mask) \
+        haliTracePrint3(Severity, Mask, HALI_PRINT_SUBSYS_FW_CORE, Index, (U32)Arg1, (U32)Arg2, (U32)Arg3)
+    #define FW_TRACE4_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3, Arg4 ) if (FW_TRACE_MASK & Mask) \
+        haliTracePrint4(Severity, Mask, HALI_PRINT_SUBSYS_FW_CORE, Index, (U32)Arg1, (U32)Arg2, (U32)Arg3, (U32)Arg4)
+    #define FW_TRACE_TIMESTAMP_MACRO( Severity, Mask) if (FW_TRACE_MASK & Mask) \
+        haliTraceTimeStamp(Severity, Mask, HALI_PRINT_SUBSYS_FW_CORE, FW_TRACE_STR_TIMESTAMP)
+#else
+    #define FW_TRACE0_MACRO( Severity, Index, Mask)
+    #define FW_TRACE1_MACRO( Severity, Index, Mask, Arg1)
+    #define FW_TRACE2_MACRO( Severity, Index, Mask, Arg1, Arg2 )
+    #define FW_TRACE3_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3 )
+    #define FW_TRACE4_MACRO( Severity, Index, Mask, Arg1, Arg2, Arg3, Arg4 )
+    #define FW_TRACE_TIMESTAMP_MACRO( Severity, Mask)
+#endif
+
+extern const char * const gFwTraceStrings[];
+
+
+#endif /* end of file */
+

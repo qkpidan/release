@@ -1,0 +1,274 @@
+<!--
+ ###########################################################################
+ #                                                                         #
+ #  (c) 2020-2024 Broadcom. All Rights Reserved. Broadcom Confidential.    #
+ #  The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.   #
+ #                                                                         #
+ ###########################################################################
+ #
+ #           Name:  pciUnitSpecific_rdk.xml
+ #          Title:  PCI (Atlas) SDK Unit Specific Configuration
+ #                  Page Descriptors for RDK platform
+ #     Programmer:  Jaideep Aswal
+ #  Creation Date:  April 25, 2020
+ #
+ #  Version History
+ #  ===============
+ #
+ #  Date      Who  Description
+ #  ========  ===  ======================================================
+ #  09/16/24  KD   DCSG01794227: Included information on USD binary alignment
+ #  09/03/24  VPK  DCSG01744004: Bumped SchemaVersion to 14
+ #  09/10/24  ASV  DCSG01766230: Bumped SchemaVersion to 13
+ #  09/09/24  VPK  DCSG01751759: Bumped SchemaVersion to 12
+ #  08/28/24  KB   DCSG01751754: Bumped SchemaVersion to 11
+ #  08/22/24  KD   DCSG01721782: Bumped SchemaVersion to 10
+ #  08/21/24  MS   DCSG01778077: Bumped SchemaVersion to 9
+ #  04/16/24  KD   DCSG01687452: CSET DCSG01683348: Bumped SchemaVersion to 8
+ #  11/21/23  VPK  DCSG01605394: Bumped SchemaVersion to 7
+ #  07/25/23  GS   DCSG01533943: CSET DCSG01521789: Bumped SchemaVersion to 6
+ #  02/28/23  GH   DCSG01437777: Remove Ethernet related pages E016
+ #  02/20/23  GS   DCSG01429854: CSET DCSG01399400: Bumped SchemaVersion to 5
+ #
+ #  Pages are arranged in the order of page IDs as they appear in the configuration page ID document.
+ #
+ #  Description
+ #  ===========
+ #  This file contains XML descriptions for the PCI (Atlas) SDK
+ #  Unit Specific Configuration Pages, and is used to create
+ #  Unit Specific binary image for the PCIe switch.
+ #
+ #  Unit specific configuration pages contain configuration data specific
+ #  to an individual Atlas part and is retained across firmware updates.
+ #
+ #  Refer to Atlas Configuration Programming Guide for details of
+ #  configuration page structures.
+ #
+ #  This file contains examples of both static and dynamic configuration
+ #  pages, and is used by various Xtools utilities in the creation of
+ #  binary images.
+ #
+ #  Static configuration pages and their elements are defined within the
+ #  schema.  These configuration pages are hard coded, and are not expected to
+ #  be modified by OEMs.  Static configuration page element values may be
+ #  altered, but not the structure of the pages themselves.  If a static page
+ #  element is removed, a default value defined by the schema will
+ #  automatically be included in the resulting binary image.  Static
+ #  configuration pages may be excluded from the resulting binary image
+ #  by removing them from this file.
+ #
+ #  In contrast, dynamic configuration pages are not defined by the schema.
+ #  They are intended to be fully customizable by OEMs.  OEMs may redefine
+ #  existing dynamic pages, or define new ones, to fit their application.
+ #  As with static pages, unnecessary dynamic pages may be removed from this
+ #  file to exclude them from the resulting binary image.
+ #
+ #  The order of configuration pages with in this file is not important.  Pages
+ #  may be rearranged, or grouped, as required.
+ #
+ #  The schemaVersion is bumped to 6 to avoid any mix of new XSD version with
+ #  old XML version OR old XSD with new XML. For such cases, schema validation
+ #  will fail.
+ #
+ #  Xmfg is used to make last minute element value modifications before sending
+ #  the XML file to Xflash for download. Xmfg parses the XML file looking for
+ #  elements with QUERY="TRUE" attributes, then prompts the user for updated
+ #  element data.  Xmfg source code is intended to be shared with OEMs as a
+ #  reference to accommodate OEM customizations.
+ #
+ #
+ #  The following outline defines the expected usage for this XML file:
+ #
+ #  1) This file (pciUnitSpecific_rdk.xml) -> editor
+ #     An OEM engineer modifies this XML file. During this process the engineer
+ #     1a) removes unneeded configuration pages,
+ #     1b) add a configuration page, copy from RDK platform specific
+ #         manufacturing (pciMfg_rdk) xml.
+ #     1c) sets the platform specific values of remaining elements if they
+ #         differ from default values (as defined in the schema),
+ #     1d) defines dynamic pages as needed,
+ #     1e) inserts QUERY="TRUE" attributes on elements which are intended to
+ #         be modified at the time of compilation.
+ #
+ #  2) This file (pciUnitSpecific_rdk.xml) -> Xmfg -> Unit Specific binary (UnitSpecificData.bin)
+ #     Xmfg is used to prompt the user to enter unit specific data for each
+ #     element with QUERY="TRUE".
+ #     Example: ./Xmfg xmltobin -x pciUnitSpecific_rdk.xml -s pciMfg.xsd -o UnitSpecificData.bin
+ #
+ #  3) Unit-specific binary file (UnitSpecificData.bin) can optionally be aligned to 128 bytes.
+ #     Unaligned binaries may lead to download failures. Execute the following command to align the binary file to 128 bytes.
+ #     Example: ./Xfwutil composite -update -f UnitSpecificData.bin -o UnitSpecificDataAlign128.bin -align 128
+ #
+ #  4) Unit Specific binary (UnitSpecificData.bin) -> Xflash
+ #     Xflash is used to download Unit Specific binary.
+ #     Example: dl -i UnitSpecificData.bin -b ef
+ #
+ #
+ ############################################################################
+-->
+
+<!-- =====  NOTES  ============================================================
+
+  1. ELEMENT DATA NOTATION:
+        Numbers
+          Format: Hex - without leading '0x'
+          Least Significant Digit: Right
+          Binary Conversion Padding: Left with 0x00
+        Strings
+          Format: ACSII
+          Least Significant Character: Left
+          Binary Conversion Padding: Right with ASCII space characters (0x20)
+
+  2. QUERY:
+    If the QUERY Attribute is set to TRUE, Xmfg prompts the user to enter data
+    for that element.  The data obtained from the user is verified and added to
+    the output XML.  The user can choose to use default data by pressing <enter>.
+
+  3. Each valid page has to have a unique pageid.
+
+  4. Decimal numbers are used for specifying attribute values, i.e. Length
+     Offset and INDEX.
+
+-->
+
+
+<MANUFACTURING xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Product="Atlas" SchemaVersion="14" RegionType="30" xsi:noNamespaceSchemaLocation="pciMfg.xsd">
+
+    <!-- SAS Address Identification Unit Specific Configuration Page (0xE000) -->
+
+    <pageSasAddr>
+
+        <!--
+            When changing the SAS Address you probably also want to make
+            matching changes to enclLogicalIdLow and enclLogicalIdHigh in the
+            Enclosure Logical Id Page.
+        -->
+
+        <WWNLow QUERY="FALSE">000272B8</WWNLow>
+        <WWNHigh>500605B0</WWNHigh>
+    </pageSasAddr>
+
+    <!-- Enclosure Logical Id Unit Specific Configuration Page (0xE001) -->
+    <pageEnclosureLogicalId>
+        <enclLogicalIdLow QUERY="FALSE">000272B8</enclLogicalIdLow>
+        <enclLogicalIdHigh>500605B0</enclLogicalIdHigh>
+    </pageEnclosureLogicalId>
+
+    <!-- VPD Unit Serial Number (VPD Page 80h) Unit Specific Configuration Page (0xE002) -->
+    <pageVPDUnitSerialNumber>
+
+        <!-- Peripheral Qualifier: 7-5, Dev Type: 4-0 -->
+        <peripheralSettings>
+            <peripheralDeviceType>D</peripheralDeviceType>
+            <peripheralQualifier>0</peripheralQualifier>
+        </peripheralSettings>
+        <PageCode>80</PageCode>
+
+        <!-- The maximum Platform Serial Number length has been fixed to 24(0x18) characters
+         in the XML schema(XSD). This should suffice most implementations, but if needed
+         this can customized to suit particular platform requirement.
+         So value of 'PageLength' field below and hence actual length of PlatformSerialNumber
+         can range from 0 to 24 characters. Even when 'PageLength' is less than maximum,
+         Unit specific binary shall always contain maximum number of characters for
+         PlatformSerialNumber. The Inquiry response for VPD Serial Number
+         shall however contain only the 'PageLength' characters for PlatformSerialNumber.
+           -->
+
+        <PageLength>08</PageLength>
+
+        <!-- As per SPC, if the product serial number is not available,
+               the device server shall return ASCII spaces (0x20) in this field.
+               Since RDK platform is a sample implementation, a placeholder value
+               of 'RDK-1234' is used as serial number. Do not use the example address
+               for your production units. MFG/OEM will customize this field.
+        -->
+        <PlatformSerialNumber QUERY="FALSE">RDK-1234</PlatformSerialNumber>
+    </pageVPDUnitSerialNumber>
+
+    <!--
+    Start of Unit Specific MPI and IT FW Specific Configuration Pages.
+    -->
+    <!-- MPI Manufacturing Page 0 -->
+    <pageManPage0>
+        <!-- Customers should overwrite this as necessary. -->
+        <ChipName>"PEX89000"</ChipName>
+        <BoardName>"PEX89000 RDK"</BoardName>
+    </pageManPage0>
+
+    <!-- MPI Manufacturing Page 1 -->
+    <pageManPage1>
+        <!-- Customer specific VPD.  Customers should overwrite this. -->
+        <VPD>""</VPD>
+    </pageManPage1>
+
+
+	<!-- =====  DYNAMIC PAGES    ==============================================
+
+        Dynamic configuration pages are not defined by the schema.
+        They are intended to be fully customizable by OEMs.  OEMs may redefine
+        existing dynamic pages, or define new ones, to fit their application.
+        As with static pages, unnecessary dynamic pages may be removed from this
+        file to exclude them from the resulting binary image.
+
+        Dynamic Elements:
+            PAGE
+                Children:  DWORD, WORD, BYTE, CHAR, CHAR_NULL_PAD, ByteString
+                Attributes:  NAME, ID
+            DWORD
+                Children:  WORD, BYTE, BIT
+                Data Format:  hex string (w/o leading '0x'), LSD-right, left padded with zeros
+                Default Length:  32 bits
+                Attributes:  NAME, LENGTH, QUERY
+            WORD
+                Children:  BYTE, BIT
+                Data Format:  hex string (w/o leading '0x'), LSD-right, left padded with zeros
+                Default Length:  16 bits
+                Attributes:  NAME, LENGTH, QUERY
+            BYTE
+                Children:  BIT
+                Data Format:  hex string (w/o leading '0x'), LSD-right, left padded with zeros
+                Default Length:  8 bits
+                Attributes:  NAME, LENGTH, QUERY
+            BIT
+                Children:  none
+                Data Format:  hex string (w/o leading '0x'), LSD-right, left padded with zeros
+                Default Length:  1 bit
+                Attributes:  NAME, OFFSET, LENGTH, QUERY
+            CHAR
+                Children:  none
+                Data Format:  ASCII string, right padded w/ ASCII space characters (0x20)
+                Default Length:  8 bits
+                Attributes:  NAME, LENGTH, QUERY
+            CHAR_NULL_PAD
+                Children:  none
+                Data Format:  ASCII string, right padded with NULL characters (0x00)
+                Default Length:  8 bits
+                Attributes:  NAME, LENGTH, QUERY
+            ByteString
+                Children:  none
+                Data Format:  hex string (w/o leading '0x'), Left aligned array of bytes with
+                              right padded w/ NULL (0x00).
+                Default Length:  8 bits
+                Attributes:  NAME, LENGTH, QUERY
+
+        Dynamic Element Attributes:
+            ID - Page Id
+                Data Format:  hex string (w/ or w/o leading '0x'), LSD-right, left padded with zeros
+            NAME - Element's description displayed by Xmfg when QUERY=TRUE
+                Data Format:  ASCII string
+                Default: NULL
+            OFFSET - Element's offset (in terms of the Element's Default Length) within the parent element
+                Data Format:  decimal
+                Default: (Previous Sibling Element) ? Previous Sibling Element's Offset + Previous Sibling Element's Length : 0
+            LENGTH - Length (multiplied by the Element's Default Length) of this element
+                Data Format:  decimal
+                Default: 1
+            QUERY - Xmfg will query this element's data
+                Data Type:  TRUE | FALSE
+                Default: FALSE
+            DEFINE and USE - These 2 attributes are used in pair. DEFINE is used to define a unique
+                stamp associated with an element whose value is to be reused in XML. USE is used to
+                reuse the value predefined using the DEFINE attribute.
+                Data Format:  ASCII string
+    -->
+</MANUFACTURING>

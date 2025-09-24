@@ -1,0 +1,49 @@
+/***************************************************************************
+ *                                                                         *
+ *  (c) 2019 Broadcom. All Rights Reserved. Broadcom Confidential.         *
+ *  The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.   *
+ *                                                                         *
+ ***************************************************************************
+ *
+ *           Name:  backplaneTraceDebugTmpl.cst
+ *          Title:  Backplane Debug and Print routines
+ *     Programmer:  Venkatesh Paulsamy
+ *  Creation Date:  May 09, 2019
+ *
+ *  Version History
+ *  ---------------
+ *
+ *  Date        Who   Description
+ *-----------------------------------------------------------------------------
+ *  05/09/19    VP    SCGCQ00938813: Initial version
+ *
+ * Description
+ * ------------
+ * This include file contains Backplane debug and print routines
+ *
+ *-------------------------------------------------------------------------
+ */
+
+/*
+ * WARNING WARNING WARNING
+ * This file is auto-generated during the build process and should not be manually edited.
+ * New strings should be added in backplaneDebugStrings.h
+ * WARNING WARNING WARNING
+ */
+
+#ifndef BPL_TRACE_DEBUG_C_SOURCE
+#define BPL_TRACE_DEBUG_C_SOURCE
+
+#define BPL_TRACE_PREFIX "BPL: "
+
+#if (BPL_TRACE_MASK)
+/* WARNING: this section is auto-generated.  Changes here will be overwritten */
+const char * const gBplTraceStrings[] ={
+/* DIAG_PARSE_START_STRING_SECTION Note: This token is needed to mark the start of the string section for the parser*/
+/* DIAG_PARSE_END_STRING_SECTION Note: This token is needed to mark the end of the string section for the parser*/
+};
+
+
+#endif /* BPL_TRACE_MASK */
+
+#endif /* end BPL_TRACE_DEBUG_C_SOURCE */
